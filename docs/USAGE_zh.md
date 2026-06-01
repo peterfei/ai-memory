@@ -1,4 +1,4 @@
-# ai-memory 使用手册
+# ai-memory-core 使用手册
 
 > 版本: 0.1.0 | 本文档适用于希望将长期记忆能力集成到 AI 应用中的开发者。
 
@@ -23,9 +23,9 @@
 
 ## 1. 概述与设计理念
 
-### 什么是 ai-memory？
+### 什么是 ai-memory-core？
 
-`ai-memory` 是一个轻量级 Rust 库，为 AI/LLM 应用提供跨会话的记忆能力。它解决的核心问题是：**AI 助手每次对话都从零开始，无法记住用户的偏好、决策和知识**。
+`ai-memory-core` 是一个轻量级 Rust 库，为 AI/LLM 应用提供跨会话的记忆能力。它解决的核心问题是：**AI 助手每次对话都从零开始，无法记住用户的偏好、决策和知识**。
 
 ### 双轨记忆架构
 
@@ -112,14 +112,14 @@ memories.meta.json
 
 ```toml
 [dependencies]
-ai-memory = "0.1"
+ai-memory-core = "0.1"
 ```
 
 **含 LLM 提取功能**（需要 `reqwest` + tokio runtime）：
 
 ```toml
 [dependencies]
-ai-memory = { version = "0.1", features = ["llm-extraction"] }
+ai-memory-core = { version = "0.1", features = ["llm-extraction"] }
 ```
 
 ### Feature Flags 说明
@@ -147,7 +147,7 @@ ai-memory = { version = "0.1", features = ["llm-extraction"] }
 
 ```rust
 use std::path::PathBuf;
-use ai_memory::init;
+use ai_memory_core::init;
 
 // 必须在使用任何记忆函数前调用
 init(PathBuf::from("/opt/my-app/data"));
@@ -158,7 +158,7 @@ init(PathBuf::from("/opt/my-app/data"));
 ### 文件路径获取
 
 ```rust
-use ai_memory::{memories_file, metadata_file};
+use ai_memory_core::{memories_file, metadata_file};
 
 // 获取当前配置下的文件路径
 println!("记忆文件: {:?}", memories_file());       // data_dir/memories.md
@@ -170,7 +170,7 @@ println!("元数据文件: {:?}", metadata_file());       // data_dir/memories.m
 系统在首次保存记忆时会自动创建数据目录和 `memories.md` 骨架文件。也可以手动初始化：
 
 ```rust
-use ai_memory::ensure_memories_file;
+use ai_memory_core::ensure_memories_file;
 
 let path = ensure_memories_file().expect("无法创建记忆文件");
 println!("记忆文件已创建: {:?}", path);
@@ -180,7 +180,7 @@ println!("记忆文件已创建: {:?}", path);
 
 ## 4. 空间隐喻系统
 
-空间隐喻是 `ai-memory` 的核心设计，将记忆组织为三层分类体系。
+空间隐喻是 `ai-memory-core` 的核心设计，将记忆组织为三层分类体系。
 
 ### 三层结构
 
@@ -211,7 +211,7 @@ Room (子分类)  — 记忆的具体主题（必选，可自由命名）
 ### 路径解析
 
 ```rust
-use ai_memory::categories::MemoryPath;
+use ai_memory_core::categories::MemoryPath;
 
 // 2 层路径（省略 Wing，全局记忆）
 let path: MemoryPath = "Preferences/programming-languages".parse().unwrap();
@@ -269,7 +269,7 @@ declare_halls! {
 使用 `handle_memory_save`，自动完成路径解析、内容校验、去重和文件写入：
 
 ```rust
-use ai_memory::handle_memory_save;
+use ai_memory_core::handle_memory_save;
 
 // 基础用法
 let result = handle_memory_save(
@@ -305,7 +305,7 @@ handle_memory_save("Preferences/editor", "使用 VS Code").unwrap();
 如果需要对文件内容进行更精细的控制：
 
 ```rust
-use ai_memory::{load_memories, save_memories, append_to_section, format_initial_memories};
+use ai_memory_core::{load_memories, save_memories, append_to_section, format_initial_memories};
 
 // 加载全部记忆
 if let Some(memories) = load_memories() {
@@ -337,7 +337,7 @@ save_memories("# 全新内容\n\n## Preferences\n- [2026-06-01] 重置记忆").u
 为 LLM function calling 集成提供的 JSON Schema：
 
 ```rust
-use ai_memory::memory_save_schema;
+use ai_memory_core::memory_save_schema;
 
 let schema = memory_save_schema();
 // {
@@ -362,7 +362,7 @@ println!("{}", serde_json::to_string_pretty(&schema).unwrap());
 每条记忆都有一个元数据记录，通过 `MetadataStore` 管理：
 
 ```rust
-use ai_memory::{MetadataStore, content_fingerprint};
+use ai_memory_core::{MetadataStore, content_fingerprint};
 
 // 加载元数据
 let mut store = MetadataStore::load();
@@ -411,7 +411,7 @@ for meta in high_value {
 `content_fingerprint()` 基于 MD5 哈希，先对内容进行归一化（去除首尾空格），然后计算 32 位十六进制指纹：
 
 ```rust
-use ai_memory::content_fingerprint;
+use ai_memory_core::content_fingerprint;
 
 let fp1 = content_fingerprint("偏好使用 Rust");
 let fp2 = content_fingerprint("  偏好使用 Rust  ");  // 归一化后相同
@@ -430,7 +430,7 @@ assert_ne!(fp1, fp3);  // 不同内容的指纹不同
 在每次对话开始前，将记忆注入到 system prompt：
 
 ```rust
-use ai_memory::inject_memories_into_system_prompt;
+use ai_memory_core::inject_memories_into_system_prompt;
 
 let system_prompt = "You are a helpful coding assistant. Follow best practices.";
 
@@ -476,7 +476,7 @@ You are a helpful coding assistant. Follow best practices.
 ### 手动加载（用于自定义格式）
 
 ```rust
-use ai_memory::load_memories_for_injection;
+use ai_memory_core::load_memories_for_injection;
 
 // 获取格式化后的记忆文本（无 system prompt）
 let memories = load_memories_for_injection();
@@ -496,7 +496,7 @@ if !memories.is_empty() {
 会话结束后，自动从对话历史中提取重要记忆：
 
 ```rust
-use ai_memory::{build_extraction_prompt, parse_extraction_result, save_extracted_memories, extract_and_save_memories};
+use ai_memory_core::{build_extraction_prompt, parse_extraction_result, save_extracted_memories, extract_and_save_memories};
 
 // === 方式一：分步执行 ===
 
@@ -525,7 +525,7 @@ let all_in_one_result = extract_and_save_memories(&llm_response).unwrap();
 ### 使用内置 LLM 提取器（需 `llm-extraction` feature）
 
 ```rust
-use ai_memory::extract_memories_with_llm;
+use ai_memory_core::extract_memories_with_llm;
 
 async fn end_of_session(api_key: &str, conversation: &str) {
     match extract_memories_with_llm(api_key, conversation, "anthropic").await {
@@ -558,7 +558,7 @@ AI 返回的格式约定（内置解析器支持 `**[Category]** content`）：
 ### 演示模式（不调用 LLM）
 
 ```rust
-use ai_memory::extract_memories_simple;
+use ai_memory_core::extract_memories_simple;
 
 // 仅打印对话摘要，不实际保存（用于调试和测试）
 extract_memories_simple("这是一段对话摘要...").unwrap();
@@ -621,7 +621,7 @@ data_dir/
 - 如果模板格式导致 `build_extraction_prompt()` 生成的 prompt 中没有对话内容，提取结果将为空
 
 ```rust
-use ai_memory::clear_prompt_cache;
+use ai_memory_core::clear_prompt_cache;
 
 // 修改模板后清除缓存
 clear_prompt_cache();
@@ -635,7 +635,7 @@ clear_prompt_cache();
 
 ```rust
 // main.rs — 应用启动时初始化
-use ai_memory::init;
+use ai_memory_core::init;
 use std::path::PathBuf;
 
 fn main() {
@@ -654,13 +654,13 @@ fn main() {
 // 提供给前端的命令
 #[tauri::command]
 fn save_memory(path: String, content: String) -> Result<String, String> {
-    ai_memory::handle_memory_save(&path, &content)
+    ai_memory_core::handle_memory_save(&path, &content)
         .map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn get_memories() -> Result<String, String> {
-    ai_memory::load_memories()
+    ai_memory_core::load_memories()
         .ok_or("No memories found".to_string())
 }
 ```
@@ -668,7 +668,7 @@ fn get_memories() -> Result<String, String> {
 ### 示例 B：LLM Agent 中的 system prompt 增强
 
 ```rust
-use ai_memory::inject_memories_into_system_prompt;
+use ai_memory_core::inject_memories_into_system_prompt;
 
 async fn chat_with_llm(api_key: &str, user_message: &str) -> String {
     let base_system_prompt = "\
@@ -693,7 +693,7 @@ You are an expert programming assistant.
 ### 示例 C：会话结束自动提取 + 反馈循环
 
 ```rust
-use ai_memory::{extract_memories_with_llm, inject_memories_into_system_prompt};
+use ai_memory_core::{extract_memories_with_llm, inject_memories_into_system_prompt};
 
 struct SessionContext {
     api_key: String,
@@ -732,7 +732,7 @@ impl SessionContext {
 
 ```rust
 use std::io::{self, Write};
-use ai_memory::{init, handle_memory_save, load_memories};
+use ai_memory_core::{init, handle_memory_save, load_memories};
 use std::path::PathBuf;
 
 fn main() {
@@ -866,7 +866,7 @@ ls ~/.ai-memory/memories.md
 **排查步骤**：
 
 ```rust
-use ai_memory::build_extraction_prompt;
+use ai_memory_core::build_extraction_prompt;
 
 // 1. 检查生成的提示词
 let prompt = build_extraction_prompt("测试对话");
@@ -898,7 +898,7 @@ fn test_my_feature() {
 **解决**：调用 `clear_prompt_cache()` 或在 `build_extraction_prompt()` 后续调用中自动生效。
 
 ```rust
-use ai_memory::clear_prompt_cache;
+use ai_memory_core::clear_prompt_cache;
 
 clear_prompt_cache();  // 强制重载外部模板
 ```

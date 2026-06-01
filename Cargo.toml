@@ -1,5 +1,5 @@
 [package]
-name = "ai-memory"
+name = "ai-memory-core"
 version = "0.1.0"
 edition = "2021"
 description = "Persistent AI memory system with spatial metaphor (Wing/Hall/Room), content fingerprinting, cross-session learning, and LLM extraction"

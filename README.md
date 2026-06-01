@@ -1,4 +1,4 @@
-# ai-memory — Persistent AI Memory System
+# ai-memory-core — Persistent AI Memory System
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -68,14 +68,14 @@ user ───────┬─── Preferences ───────┬─�
 
 ```toml
 [dependencies]
-ai-memory = "0.1"
+ai-memory-core = "0.1"
 ```
 
 ### Basic Usage
 
 ```rust
 use std::path::PathBuf;
-use ai_memory::{init, handle_memory_save, load_memories, inject_memories_into_system_prompt};
+use ai_memory_core::{init, handle_memory_save, load_memories, inject_memories_into_system_prompt};
 
 fn main() {
     // 1. Initialize data directory (defaults to ~/.ai-memory/ if not called)
@@ -108,11 +108,11 @@ fn main() {
 
 ```toml
 [dependencies]
-ai-memory = { version = "0.1", features = ["llm-extraction"] }
+ai-memory-core = { version = "0.1", features = ["llm-extraction"] }
 ```
 
 ```rust
-use ai_memory::{extract_memories_with_llm, build_extraction_prompt};
+use ai_memory_core::{extract_memories_with_llm, build_extraction_prompt};
 
 async fn auto_extract_after_session(api_key: &str, conversation: &str) {
     // 1. Build extraction prompt from conversation

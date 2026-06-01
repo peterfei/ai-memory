@@ -1,4 +1,4 @@
-# ai-memory — 持久化 AI 记忆系统
+# ai-memory-core — 持久化 AI 记忆系统
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -69,14 +69,14 @@ user ───────┬─── Preferences ───────┬─�
 
 ```toml
 [dependencies]
-ai-memory = "0.1"
+ai-memory-core = "0.1"
 ```
 
 ### 基础用法
 
 ```rust
 use std::path::PathBuf;
-use ai_memory::{
+use ai_memory_core::{
     init, handle_memory_save, load_memories,
     inject_memories_into_system_prompt
 };
@@ -112,11 +112,11 @@ fn main() {
 
 ```toml
 [dependencies]
-ai-memory = { version = "0.1", features = ["llm-extraction"] }
+ai-memory-core = { version = "0.1", features = ["llm-extraction"] }
 ```
 
 ```rust
-use ai_memory::{extract_memories_with_llm, build_extraction_prompt};
+use ai_memory_core::{extract_memories_with_llm, build_extraction_prompt};
 
 async fn 会话结束后自动提取(api_key: &str, 对话内容: &str) {
     // 1. 生成提取提示词

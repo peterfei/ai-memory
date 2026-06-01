@@ -1,4 +1,4 @@
-//! # ai-memory — 持久化 AI 记忆系统
+//! # ai-memory-core — 持久化 AI 记忆系统
 //!
 //! 一个轻量级、零额外依赖的 AI 持久化记忆系统，支持：
 //!
@@ -11,7 +11,7 @@
 //! ## Quick Start
 //!
 //! ```rust,no_run
-//! use ai_memory::{init, handle_memory_save, load_memories};
+//! use ai_memory_core::{init, handle_memory_save, load_memories};
 //! use std::path::PathBuf;
 //!
 //! // 1. 初始化数据目录

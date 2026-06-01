@@ -16,7 +16,7 @@ static DATA_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
 ///
 /// ```rust
 /// use std::path::PathBuf;
-/// use ai_memory::init;
+/// use ai_memory_core::init;
 ///
 /// init(PathBuf::from("/custom/path"));
 /// ```

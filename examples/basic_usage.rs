@@ -1,8 +1,8 @@
-//! ai-memory 基础用法示例
+//! ai-memory-core 基础用法示例
 //!
 //! 运行: cargo run --example basic_usage
 
-use ai_memory::{
+use ai_memory_core::{
     categories::{MemoryHall, MemoryPath, Wing},
     handle_memory_save, inject_memories_into_system_prompt, init, load_memories,
     memory_save_schema,
@@ -13,7 +13,7 @@ fn main() {
     let data_dir = tempfile::tempdir().expect("Failed to create temp dir");
     init(data_dir.path().to_path_buf());
 
-    println!("=== ai-memory 基础用法演示 ===\n");
+    println!("=== ai-memory-core 基础用法演示 ===\n");
     println!("数据目录: {:?}\n", data_dir.path());
 
     // 2. 保存记忆
